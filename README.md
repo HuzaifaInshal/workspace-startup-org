@@ -4,17 +4,29 @@ A native desktop application and automation engine designed specifically for **C
 
 ---
 
-## Screenshots
+## Screenshots & Switchable Interfaces
 
-### Workspace Board View
-Organize applications across your KDE Plasma virtual desktops with full-height responsive columns, live status badges, custom toggle switches, and real-time search filtering.
+Switch seamlessly between **three bespoke desktop interfaces** anytime inside **Global Settings**:
 
-![Workspace Board View](assets/screenshots/workspace-board.png)
+### 1. Spatial Mission Control (2×2 Monitor Preview Grid)
+Miniature virtual desktop previews displaying window tiles, a segmented `Spatial Grid | Sequence | Table` switcher, and a floating bottom status dock.
 
-### Tabular List View
-A clean, compact table view with sorting, instant search filter, status toggles, and direct launch/edit controls.
+![Spatial Mission Control](assets/screenshots/spatial-grid.png)
 
-![Tabular List View](assets/screenshots/table-view.png)
+### 2. Smoked Glass Master-Detail
+Calm two-pane layout with a frosted virtual desktop sidebar, spacious full-width application cards, and a live KWin Window Matching Preview inspector.
+
+![Smoked Glass Master-Detail](assets/screenshots/master-detail.png)
+
+### 3. Swiss Industrial / Tactile Pro
+Matte carbon-graphite aesthetic with 1px structural hairlines, signal-orange indicators, and a custom-painted Boot Sequence Timeline ruler.
+
+![Swiss Industrial / Tactile Pro](assets/screenshots/swiss-industrial.png)
+
+### Global Settings & Interface Switcher
+Hot-swap interfaces immediately and configure KWin grace periods, minimum virtual desktops, and login autostart.
+
+![Global Settings](assets/screenshots/global-settings.png)
 
 ### Application Editor & Window Inspector
 Search installed system applications or detect window matching rules directly from active open windows in KWin.
@@ -25,8 +37,7 @@ Search installed system applications or detect window matching rules directly fr
 
 ## Features
 
-- 🖥️ **Workspace Board View**: View your startup applications arranged under dedicated columns for each **Virtual Desktop** (Desktop 1, Desktop 2, Desktop 3, etc.).
-- 📑 **List / Table View**: Toggle between the visual board and a compact table view showing app icons, desktop targets, launch commands, and match rules.
+- 🎨 **3 Switchable High-Craft Interfaces**: Pick between **Spatial Mission Control**, **Smoked Glass Master-Detail**, and **Swiss Industrial / Tactile Pro** directly from Global Settings with instant live hot-swap.
 - 📦 **Installed Applications Browser**: Instant search across system `.desktop` files in `/usr/share/applications` and `~/.local/share/applications`. Auto-populates application names, executables, icons, and categories.
 - 🪟 **Live KWin Window Inspector**: Click **"Detect from Open Window"** to probe open windows on your desktop and automatically capture their exact KWin `resourceClass` without manual guessing.
 - 🚀 **Interactive Test Runner**: Run the startup sequence on demand with live colored log streaming (INFO, SUCCESS, WARNING, ERROR) and dry-run simulation mode.

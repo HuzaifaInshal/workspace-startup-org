@@ -47,7 +47,8 @@ class GlobalSettings:
     return_to_desktop: int = 1  # 1-indexed desktop to focus when startup completes
     ensure_min_desktops: int = 4
     kwin_wait_timeout: int = 20
-    view_mode: str = "board"  # "board" or "list"
+    view_mode: str = "board"  # "board", "sequence", or "list"
+    ui_theme: str = "master_detail"  # "spatial_grid", "master_detail", or "swiss_industrial"
 
 
 @dataclass
@@ -141,6 +142,10 @@ class ConfigManager:
 
     def _parse_data(self, data: Dict[str, Any]) -> AppConfig:
         settings_data = data.get("settings", {})
+        raw_theme = settings_data.get("ui_theme", "master_detail")
+        if raw_theme not in ("spatial_grid", "master_detail", "swiss_industrial"):
+            raw_theme = "master_detail"
+
         settings = GlobalSettings(
             autostart_enabled=settings_data.get("autostart_enabled", True),
             grace_period_seconds=int(settings_data.get("grace_period_seconds", 12)),
@@ -148,6 +153,7 @@ class ConfigManager:
             ensure_min_desktops=int(settings_data.get("ensure_min_desktops", 4)),
             kwin_wait_timeout=int(settings_data.get("kwin_wait_timeout", 20)),
             view_mode=settings_data.get("view_mode", "board"),
+            ui_theme=raw_theme,
         )
 
         apps: List[AppItem] = []

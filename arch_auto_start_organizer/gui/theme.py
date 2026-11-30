@@ -1,63 +1,83 @@
 #!/usr/bin/env python3
-"""Modern dark theme styling and color palette for Arch Auto-Start Organizer."""
+"""Multi-theme styling definitions for Workspace Startup Organizer."""
 
-# Color Palette (Deep Slate / KDE Plasma Breeze Dark inspired)
-PALETTE = {
-    "bg_window": "#16171f",
-    "bg_header": "#1c1e28",
-    "bg_column": "#1e202c",
-    "bg_column_header": "#252837",
-    "bg_card": "#242735",
-    "bg_card_hover": "#2c3042",
-    "bg_chip": "#1a1b24",
-    
-    "border_subtle": "rgba(255, 255, 255, 0.08)",
-    "border_card": "rgba(255, 255, 255, 0.10)",
-    "border_hover": "rgba(61, 174, 233, 0.6)",
-    "border_focus": "#3daee9",
-    
-    "accent_primary": "#3daee9",
-    "accent_hover": "#55b9eb",
-    "accent_active": "#2b98d3",
-    "accent_subtle": "rgba(61, 174, 233, 0.15)",
-    
-    "text_primary": "#f3f4f8",
-    "text_secondary": "#a1a7b8",
-    "text_muted": "#6e7587",
-    
-    "status_green": "#4ade80",
-    "status_green_bg": "rgba(74, 222, 128, 0.12)",
-    "status_amber": "#fbbf24",
-    "status_amber_bg": "rgba(251, 191, 36, 0.12)",
-    "status_red": "#f87171",
-    "status_red_bg": "rgba(248, 113, 113, 0.12)",
-    "status_purple": "#c084fc",
-    "status_purple_bg": "rgba(192, 132, 252, 0.12)",
-}
-
-# Desktop column top-accent stripe colors
-DESKTOP_ACCENT_COLORS = [
-    "#3daee9",  # Desktop 1: Breeze Blue
-    "#2ac3de",  # Desktop 2: Cyan
-    "#a855f7",  # Desktop 3: Purple
-    "#34d399",  # Desktop 4: Emerald
-    "#f59e0b",  # Desktop 5: Amber
-    "#ec4899",  # Desktop 6: Pink
-    "#6366f1",  # Desktop 7: Indigo
-    "#14b8a6",  # Desktop 8: Teal
+THEME_OPTIONS = [
+    {
+        "id": "spatial_grid",
+        "name": "Spatial Mission Control",
+        "tagline": "2×2 Monitor Preview Grid & Floating Dock",
+        "description": "Visual spatial preview of each virtual desktop like macOS Mission Control with tiled app window cards and a floating status dock.",
+        "accent": "#4F75FF",
+        "bg_preview": "#101420",
+    },
+    {
+        "id": "master_detail",
+        "name": "Smoked Glass Master-Detail",
+        "tagline": "Frosted Sidebar, Full-Width Rows & Live KWin Preview",
+        "description": "Calm two-pane charcoal glass interface inspired by macOS Sequoia & Craft with live window matching diagnostics.",
+        "accent": "#60A5FA",
+        "bg_preview": "#14161D",
+    },
+    {
+        "id": "swiss_industrial",
+        "name": "Swiss Industrial / Tactile Pro",
+        "tagline": "Matte Carbon Grid, Signal-Orange & Boot Ruler",
+        "description": "Hardware-inspired Teenage Engineering / Braun aesthetic with 1px structural hairlines, crisp monospace readouts, and a boot timeline ruler.",
+        "accent": "#FF5A1F",
+        "bg_preview": "#171716",
+    },
 ]
 
-GLOBAL_STYLESHEET = """
-QMainWindow {
-    background-color: #16171f;
+COMMON_DIALOG_QSS = """
+QDialog {
+    background-color: #161820;
+    color: #F2F4F8;
 }
+QGroupBox {
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 10px;
+    margin-top: 14px;
+    padding: 14px 12px 12px 12px;
+    font-weight: 600;
+    color: #CBD5E1;
+}
+QGroupBox::title {
+    subcontrol-origin: margin;
+    left: 12px;
+    padding: 0 6px;
+}
+QSpinBox, QDoubleSpinBox {
+    background-color: #1C1F2B;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 7px;
+    color: #F2F4F8;
+    padding: 5px 10px;
+}
+QSpinBox:focus, QDoubleSpinBox:focus {
+    border-color: #4F75FF;
+}
+QListWidget {
+    background-color: #1A1D28;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 10px;
+    padding: 4px;
+    outline: none;
+}
+QListWidget::item {
+    padding: 8px 10px;
+    border-radius: 6px;
+}
+QListWidget::item:selected {
+    background-color: rgba(79, 117, 255, 0.22);
+    color: #FFFFFF;
+}
+"""
 
+BASE_SCROLL_TOOLTIP_QSS = """
 QWidget {
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
-    color: #f3f4f8;
+    font-family: "Inter", "Cantarell", "Noto Sans", system-ui, -apple-system, sans-serif;
+    color: #F2F4F8;
 }
-
-/* Scrollbars */
 QScrollBar:vertical {
     border: none;
     background: transparent;
@@ -65,12 +85,12 @@ QScrollBar:vertical {
     margin: 0px;
 }
 QScrollBar::handle:vertical {
-    background: rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.14);
     border-radius: 3px;
     min-height: 24px;
 }
 QScrollBar::handle:vertical:hover {
-    background: rgba(61, 174, 233, 0.6);
+    background: rgba(255, 255, 255, 0.28);
 }
 QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
     height: 0px;
@@ -79,102 +99,77 @@ QScrollBar:horizontal {
     border: none;
     background: transparent;
     height: 6px;
-    margin: 0px;
 }
 QScrollBar::handle:horizontal {
-    background: rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.14);
     border-radius: 3px;
     min-width: 24px;
-}
-QScrollBar::handle:horizontal:hover {
-    background: rgba(61, 174, 233, 0.6);
 }
 QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {
     width: 0px;
 }
-
-/* Tooltips */
 QToolTip {
-    background-color: #1f2230;
-    color: #f3f4f8;
+    background-color: #1D202C;
+    color: #F3F4F8;
     border: 1px solid rgba(255, 255, 255, 0.15);
     border-radius: 6px;
     padding: 6px 10px;
     font-size: 11px;
 }
-
-/* Text Inputs */
 QLineEdit {
-    background-color: #1a1c26;
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.11);
     border-radius: 8px;
-    color: #f3f4f8;
+    color: #F3F4F8;
     padding: 7px 12px;
-    font-size: 13px;
+    font-size: 12px;
 }
 QLineEdit:focus {
-    border: 1px solid #3daee9;
-    background-color: #1e202c;
+    border: 1px solid rgba(96, 165, 250, 0.75);
+    background-color: rgba(255, 255, 255, 0.07);
 }
-
-/* Combobox */
 QComboBox {
-    background-color: #1a1c26;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 8px;
-    color: #f3f4f8;
-    padding: 6px 12px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    border-radius: 7px;
+    color: #F3F4F8;
+    padding: 5px 10px;
     font-size: 12px;
-    min-height: 20px;
 }
 QComboBox:hover {
-    border: 1px solid rgba(61, 174, 233, 0.5);
-}
-QComboBox:focus {
-    border: 1px solid #3daee9;
+    border-color: rgba(255, 255, 255, 0.25);
 }
 QComboBox::drop-down {
-    subcontrol-origin: padding;
-    subcontrol-position: top right;
-    width: 20px;
-    border-left: none;
+    border: none;
+    width: 18px;
 }
 QComboBox QAbstractItemView {
-    background-color: #1f2230;
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    background-color: #1C1F2B;
+    border: 1px solid rgba(255, 255, 255, 0.16);
     border-radius: 8px;
-    selection-background-color: #3daee9;
-    selection-color: #ffffff;
+    selection-background-color: #4F75FF;
+    selection-color: #FFFFFF;
     padding: 4px;
     outline: none;
 }
-
-/* Buttons */
 QPushButton {
-    background-color: #242735;
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.10);
     border-radius: 8px;
-    color: #f3f4f8;
-    padding: 7px 14px;
+    color: #F2F4F8;
+    padding: 6px 14px;
     font-size: 12px;
     font-weight: 500;
 }
 QPushButton:hover {
-    background-color: #2c3042;
-    border: 1px solid rgba(61, 174, 233, 0.5);
+    background-color: rgba(255, 255, 255, 0.11);
+    border-color: rgba(255, 255, 255, 0.22);
 }
 QPushButton:pressed {
-    background-color: #1f2230;
-}
-QPushButton:disabled {
     background-color: rgba(255, 255, 255, 0.04);
-    color: #6e7587;
-    border-color: rgba(255, 255, 255, 0.05);
 }
-
-/* Table Widget */
 QTableWidget {
-    background-color: #1a1c26;
+    background-color: rgba(255, 255, 255, 0.03);
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 10px;
     gridline-color: rgba(255, 255, 255, 0.05);
@@ -185,18 +180,113 @@ QTableWidget::item {
     border-bottom: 1px solid rgba(255, 255, 255, 0.04);
 }
 QTableWidget::item:selected {
-    background-color: rgba(61, 174, 233, 0.2);
-    color: #ffffff;
+    background-color: rgba(79, 117, 255, 0.22);
 }
 QHeaderView::section {
-    background-color: #1f2230;
-    color: #a1a7b8;
+    background-color: rgba(255, 255, 255, 0.04);
+    color: #9CA3AF;
     font-weight: 600;
     font-size: 11px;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.6px;
     padding: 8px;
     border: none;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 """
+
+SPATIAL_GRID_STYLESHEET = (
+    """
+QMainWindow {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+        stop:0 #0C0F18, stop:0.5 #101422, stop:1 #0B0D15);
+}
+"""
+    + BASE_SCROLL_TOOLTIP_QSS
+    + COMMON_DIALOG_QSS
+)
+
+MASTER_DETAIL_STYLESHEET = (
+    """
+QMainWindow {
+    background-color: #14161D;
+}
+"""
+    + BASE_SCROLL_TOOLTIP_QSS
+    + COMMON_DIALOG_QSS
+)
+
+SWISS_INDUSTRIAL_STYLESHEET = (
+    """
+QMainWindow {
+    background-color: #171716;
+}
+QWidget {
+    font-family: "Inter", "IBM Plex Sans", "Noto Sans", system-ui, sans-serif;
+    color: #F2F0EC;
+}
+QDialog {
+    background-color: #171716;
+    color: #F2F0EC;
+}
+QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox {
+    background-color: #131312;
+    border: 1px solid #2E2E2B;
+    border-radius: 3px;
+    color: #F2F0EC;
+}
+QLineEdit:focus, QComboBox:focus, QSpinBox:focus, QDoubleSpinBox:focus {
+    border-color: #FF5A1F;
+}
+QPushButton {
+    background-color: #20201E;
+    border: 1px solid #353531;
+    border-radius: 3px;
+    color: #F2F0EC;
+    padding: 6px 12px;
+    font-size: 11px;
+    font-weight: 600;
+}
+QPushButton:hover {
+    border-color: #FF5A1F;
+    color: #FFFFFF;
+}
+QComboBox QAbstractItemView {
+    background-color: #1E1E1C;
+    border: 1px solid #353531;
+    border-radius: 3px;
+    selection-background-color: #FF5A1F;
+    selection-color: #141413;
+}
+"""
+    + """
+QScrollBar:vertical { border: none; background: transparent; width: 6px; }
+QScrollBar::handle:vertical { background: #353531; border-radius: 2px; min-height: 24px; }
+QScrollBar::handle:vertical:hover { background: #FF5A1F; }
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0px; }
+QToolTip {
+    background-color: #1E1E1C;
+    color: #F2F0EC;
+    border: 1px solid #FF5A1F;
+    border-radius: 2px;
+    padding: 5px 8px;
+    font-size: 11px;
+}
+"""
+)
+
+
+def get_stylesheet(ui_theme: str) -> str:
+    """Returns the complete Qt stylesheet for the selected interface theme."""
+    if ui_theme == "spatial_grid":
+        return SPATIAL_GRID_STYLESHEET
+    if ui_theme == "swiss_industrial":
+        return SWISS_INDUSTRIAL_STYLESHEET
+    return MASTER_DETAIL_STYLESHEET
+
+
+# Backwards compatibility constant
+PALETTE = {
+    "accent_primary": "#4F75FF",
+}
+GLOBAL_STYLESHEET = MASTER_DETAIL_STYLESHEET
