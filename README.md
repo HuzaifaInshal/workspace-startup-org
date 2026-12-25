@@ -1,5 +1,10 @@
 # Arch Auto-Start Organizer (CachyOS / KDE Plasma)
 
+![Python](https://img.shields.io/badge/-Python_3-3776AB?style=flat-square&logo=python&logoColor=white)
+![PyQt6](https://img.shields.io/badge/-PyQt6-41CD52?style=flat-square&logo=qt&logoColor=white)
+![KDE Plasma](https://img.shields.io/badge/-KDE_Plasma_6-1D99F3?style=flat-square&logo=kde&logoColor=white)
+![Arch Linux](https://img.shields.io/badge/-CachyOS_/_Arch-1793D1?style=flat-square&logo=archlinux&logoColor=white)
+
 A native desktop application and automation engine designed specifically for **CachyOS / Arch Linux running KDE Plasma 6 (Wayland & X11)** to visually manage auto-startup applications and route them to dedicated virtual desktops upon login or on demand.
 
 ---
